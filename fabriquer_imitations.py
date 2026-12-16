@@ -7,15 +7,14 @@ from utils_vision import imitation_discrete, imitation_visible
 # Si une page a changé, vérifier avec controle.py et corriger la zone.
 SITES = {
     "linkedin":  ((103, 521, 703, 581), 8),
-    "google":    ((1767, 14, 1902, 72), 4),
-    "microsoft": ((1063, 744, 1317, 789), 5),
-    "facebook":  ((1026, 500, 1818, 566), 6),
+    "google":    ((1747, 42, 1890, 103), 4),
+    "microsoft": ((1039, 754, 1296, 806), 5),
+    "facebook":  ((1026, 538, 1818, 607), 6),
     "instagram": ((1026, 458, 1818, 523), 10),
-    "paypal":    ((1367, 30, 1554, 101), 10),
-    "cih":       ((378, 794, 608, 988), 4),
-    "cnss":      ((614, 118, 778, 187), 5),
+    "paypal":    ((1541, 28, 1673, 99), 10),
+    "cih":       ((378, 794, 608, 976), 4),
+    "cnss":      ((614, 118, 784, 191), 5),
 }
-
 for site in SITES:
     zone = SITES[site][0]
     decalage = SITES[site][1]
