@@ -1,6 +1,6 @@
 import csv
 from utils_vision import charger_image, normaliser
-from utils_vision import similarite_hsv, similarite_ssim
+from utils_vision import similarite_hsv, similarite_ssim, similarite_orb
 
 lignes = []
 
@@ -12,15 +12,16 @@ with open("data/paires.csv", encoding="utf-8") as f:
 
         hsv = similarite_hsv(a, b)
         ssim = similarite_ssim(a, b)
+        orb = similarite_orb(a, b)
 
         lignes.append([site, ligne["type"], ligne["etiquette"],
-                       round(hsv, 4), round(ssim, 4)])
+                       round(hsv, 4), round(ssim, 4), round(orb, 4)])
         print(site.ljust(10), ligne["type"].ljust(13),
-              round(hsv, 3), round(ssim, 3))
+              round(hsv, 3), round(ssim, 3), round(orb, 3))
 
 with open("data/scores.csv", "w", newline="", encoding="utf-8") as f:
     ecrivain = csv.writer(f)
-    ecrivain.writerow(["site", "type", "etiquette", "hsv", "ssim"])
+    ecrivain.writerow(["site", "type", "etiquette", "hsv", "ssim", "orb"])
     ecrivain.writerows(lignes)
 
 print("scores.csv écrit")

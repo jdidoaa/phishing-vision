@@ -97,3 +97,27 @@ def similarite_ssim(img_a, img_b):
     ga = cv2.cvtColor(img_a, cv2.COLOR_RGB2GRAY)
     gb = cv2.cvtColor(img_b, cv2.COLOR_RGB2GRAY)
     return structural_similarity(ga, gb)
+
+
+def similarite_orb(img_a, img_b):
+    """Part des points clés de A retrouvés dans B (entre 0 et 1)."""
+    ga = cv2.cvtColor(img_a, cv2.COLOR_RGB2GRAY)
+    gb = cv2.cvtColor(img_b, cv2.COLOR_RGB2GRAY)
+
+    orb = cv2.ORB_create(nfeatures=1000)
+    points_a, desc_a = orb.detectAndCompute(ga, None)
+    points_b, desc_b = orb.detectAndCompute(gb, None)
+    if desc_a is None or desc_b is None:
+        return 0.0
+
+    # chaque point de A est associé au point de B qui lui ressemble le plus,
+    # à condition que ce soit réciproque (crossCheck)
+    comparateur = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+    associations = comparateur.match(desc_a, desc_b)
+
+    # on garde les associations très proches (distance faible)
+    bonnes = 0
+    for m in associations:
+        if m.distance < 40:
+            bonnes += 1
+    return bonnes / len(points_a)
