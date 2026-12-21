@@ -32,17 +32,18 @@ def preparer(mesure, types_suspects):
 
 scenarios = [
     ("Pages sans rapport", ["sans_rapport"]),
-    ("Imitations seulement", ["discrete", "visible"]),
+    ("Imitations visibles", ["visible"]),
+    ("Imitations discrètes", ["discrete"]),
     ("Toutes les paires suspectes", ["discrete", "visible", "sans_rapport"]),
 ]
-mesures = ["hsv", "ssim", "orb", "fusion"]
+mesures = ["hsv", "ssim", "orb", "blocs", "fusion"]
 
-plt.figure(figsize=(16, 5))
+plt.figure(figsize=(21, 5))
 for k in range(len(scenarios)):
     titre = scenarios[k][0]
     types = scenarios[k][1]
 
-    plt.subplot(1, 3, k + 1)
+    plt.subplot(1, 4, k + 1)
     for mesure in mesures:
         y, suspicion = preparer(mesure, types)
         fpr, tpr, seuils = roc_curve(y, suspicion)

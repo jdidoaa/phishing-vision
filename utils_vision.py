@@ -121,3 +121,31 @@ def similarite_orb(img_a, img_b):
         if m.distance < 40:
             bonnes += 1
     return bonnes / len(points_a)
+
+def part_coloree(img_rgb):
+    """Part des pixels colorés (S > 40 et V > 40), entre 0 et 1."""
+    hsv = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2HSV)
+    h, s, v = cv2.split(hsv)
+    return ((s > 40) & (v > 40)).mean()
+
+
+def similarite_blocs(img_a, img_b, nb_lignes=9, nb_colonnes=16):
+    """Similarité HSV du bloc le plus différent (entre 0 et 1)."""
+    h, w = img_a.shape[:2]
+    pire = 1.0
+    for i in range(nb_lignes):
+        for j in range(nb_colonnes):
+            y0, y1 = i * h // nb_lignes, (i + 1) * h // nb_lignes
+            x0, x1 = j * w // nb_colonnes, (j + 1) * w // nb_colonnes
+            bloc_a = img_a[y0:y1, x0:x1]
+            bloc_b = img_b[y0:y1, x0:x1]
+            pa = part_coloree(bloc_a)
+            pb = part_coloree(bloc_b)
+            if pa < 0.10 and pb < 0.10:
+                score = 1.0
+            elif pa < 0.03 or pb < 0.03:
+                score = 0.0
+            else:
+                score = similarite_hsv(bloc_a, bloc_b)
+            pire = min(pire, score)
+    return pire
