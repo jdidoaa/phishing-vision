@@ -32,9 +32,11 @@ def recadrer(img, haut=0, bas=0, gauche=0, droite=0):
     return img[haut:h - bas, gauche:w - droite]
 
 
-def normaliser(img, marges=(0, 0, 0, 0), taille=(1280, 720)):
-    """Recadre la zone utile, puis met à la taille de référence."""
-    img = recadrer(img, *marges)
+def normaliser(img, taille=(1280, 720)):
+    """Retire la barre de défilement à droite, puis met à la taille."""
+    largeur = img.shape[1]
+    droite = largeur * 25 // 1920   # 25 pixels sur un écran de 1920
+    img = recadrer(img, droite=droite)
     return redimensionner(img, taille)
 
 

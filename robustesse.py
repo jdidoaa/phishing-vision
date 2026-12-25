@@ -4,7 +4,7 @@ from utils_vision import charger_image, normaliser
 from utils_vision import (similarite_hsv, similarite_ssim,
                           similarite_orb, similarite_blocs)
 
-SEUIL = 0.665
+SEUIL = 0.671
 SITES = ["linkedin", "google", "microsoft", "facebook",
          "instagram", "paypal", "cih", "cnss"]
 TAILLES = [(960, 540), (1366, 768), (1600, 900), (2560, 1440)]

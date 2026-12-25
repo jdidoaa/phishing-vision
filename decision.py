@@ -4,7 +4,7 @@ from sklearn.metrics import roc_curve, roc_auc_score
 
 # Poids de chaque mesure dans le score final (la somme vaut 1)
 POIDS = {"hsv": 0.1, "ssim": 0.1, "orb": 0.1, "blocs": 0.7}
-SEUIL = 0.665   # sous ce score, la page est déclarée suspecte
+SEUIL = 0.671   # sous ce score, la page est déclarée suspecte
 
 with open("data/scores.csv", encoding="utf-8") as f:
     lignes = list(csv.DictReader(f))
