@@ -38,9 +38,9 @@ Les imitations sont des images fabriquées localement. Aucune page de phishing n
 
 ## Méthode
 
-Images normalisées en 1280 x 720, puis quatre mesures : histogramme HSV, SSIM, points clés ORB et comparaison HSV par blocs de 80 x 80 pixels.
+Images normalisées (barre de défilement retirée à droite, puis 1280 x 720), puis quatre mesures : histogramme HSV, SSIM, points clés ORB et comparaison HSV par blocs de 80 x 80 pixels.
 
-Score final = 0,7 x blocs + 0,1 x HSV + 0,1 x SSIM + 0,1 x ORB. La page est suspecte si le score est inférieur à 0,665.
+Score final = 0,7 x blocs + 0,1 x HSV + 0,1 x SSIM + 0,1 x ORB. La page est suspecte si le score est inférieur à 0,671.
 
 ## Résultats
 
